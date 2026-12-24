@@ -46,7 +46,7 @@ pssc's documentation covers the framework in full:
 |---|---|
 | which checks, annotations and register helpers there are | [Writing tests](https://psstools.github.io/pssc/writing-tests.html) |
 | how to select tests, set the seed and write reports | [pssc test](https://psstools.github.io/pssc/test-command.html) |
-| how to use something other than the simulated registers | [Platforms and doubles](https://psstools.github.io/pssc/platform-doubles.html) |
+| how to use something other than the simulated registers | [Platform doubles](https://psstools.github.io/pssc/platform-doubles.html) |
 
 ```{toctree}
 :maxdepth: 2
@@ -60,6 +60,6 @@ first-test
 - [pssc](https://psstools.github.io/pssc/): the PSS compiler that runs the tests.
 - [agent-skills-pss](https://psstools.github.io/agent-skills-pss/pssunit.html):
   teaches AI coding agents to write pssunit tests.
-- [PSS for VS Code](https://psstools.github.io/vscode-pss-support/): editor
+- [VS Code PSS support](https://psstools.github.io/vscode-pss-support/): editor
   support for PSS.
 - [All psstools projects](https://psstools.github.io/)
