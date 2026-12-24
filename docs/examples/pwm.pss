@@ -1,0 +1,32 @@
+// Model of a small pulse-width modulator: two registers and one operation.
+package pwm_pkg {
+    import addr_reg_pkg::*;
+
+    pure component pwm_regs_c : reg_group_c {
+        reg_c<bit[32]> PERIOD;   // cycles in one period
+        reg_c<bit[32]> COMPARE;  // cycles the output is high in each period
+
+        function bit[64] get_offset_of_instance(string name) {
+            match (name) {
+                ["PERIOD"]:  return 0x0;
+                ["COMPARE"]: return 0x4;
+                default:     return -1;
+            }
+        }
+    }
+
+    component pwm_c {
+        pwm_regs_c regs;
+
+        solve function void initialize(addr_handle_t base) {
+            regs.set_handle(base);
+        }
+
+        // Keep the output high for `percent` of every `period` cycles.
+        function void set_duty(bit[32] period, bit[32] percent) {
+            regs.PERIOD.write_val(period);
+            // 64 bits: period * percent can be more than 32 bits hold.
+            regs.COMPARE.write_val((bit[32])((bit[64])period * percent / 100));
+        }
+    }
+}

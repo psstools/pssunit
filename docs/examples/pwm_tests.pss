@@ -1,0 +1,36 @@
+import pssunit_pkg::*;
+import addr_reg_pkg::*;
+import pwm_pkg::*;
+
+component pwm_tests_c : fixture_c {
+    pwm_c pwm;
+
+    @pssunit_pkg::setup
+    function void connect() {
+        pwm.initialize(base("pwm"));
+    }
+
+    @pssunit_pkg::test
+    function void t_quarter_duty() {
+        pwm.set_duty(2000, 25);
+        check_reg("pwm.regs.PERIOD", 2000, "period");
+        check_reg("pwm.regs.COMPARE", 500, "a quarter of 2000");
+    }
+
+    @pssunit_pkg::test
+    function void t_fully_on() {
+        pwm.set_duty(2000, 100);
+        check_reg("pwm.regs.COMPARE", 2000, "high for the whole period");
+    }
+
+    // Runs 200 times, each with a new random period.
+    @pssunit_pkg::property {.runs = 200}
+    action any_period_a : test_a {
+        rand bit[32] period;
+
+        exec body {
+            comp.pwm.set_duty(period, 100);
+            check_reg("pwm.regs.COMPARE", period, "100% is the whole period");
+        }
+    }
+}
